@@ -1,0 +1,6 @@
+outputs/
+result/
+.codex-runs/
+node_modules/
+.env
+.env.*

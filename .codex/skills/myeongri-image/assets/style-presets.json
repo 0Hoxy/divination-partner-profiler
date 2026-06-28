@@ -1,0 +1,22 @@
+{
+  "ink-card": {
+    "aspect": "vertical art card",
+    "texture": "hanji paper texture, mineral ink, restrained brushwork",
+    "lighting": "soft moonlit or lantern-lit contrast"
+  },
+  "symbolic-portrait": {
+    "aspect": "centered portrait",
+    "texture": "cinematic painterly detail",
+    "lighting": "refined studio light with atmospheric depth"
+  },
+  "talisman-abstract": {
+    "aspect": "abstract talisman print",
+    "texture": "engraved lines, luminous pigment, premium poster finish",
+    "lighting": "subtle internal glow"
+  },
+  "data-mandala": {
+    "aspect": "radial mandala",
+    "texture": "precise geometric layers with organic ink detail",
+    "lighting": "balanced luminous contrast"
+  }
+}

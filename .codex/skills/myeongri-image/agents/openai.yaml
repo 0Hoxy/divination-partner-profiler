@@ -1,0 +1,3 @@
+display_name: Myeongri Image
+short_description: Generate symbolic images from saju and myeongri profiles.
+default_prompt: Create an image concept and prompt from birth chart symbolism.

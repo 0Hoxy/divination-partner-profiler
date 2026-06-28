@@ -1,0 +1,4 @@
+interface:
+  display_name: "Myeongri Image"
+  short_description: "Generate symbolic images through Codex CLI."
+  default_prompt: "Create a local image asset from saju and five-element symbolism."
