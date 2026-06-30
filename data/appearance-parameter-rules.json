@@ -1,0 +1,182 @@
+{
+  "schema_version": "2026-06-29",
+  "purpose": "Rule table for converting symbolic relationship signals into detailed image-generation parameters. These values are not factual predictions of a real person's body or face.",
+  "safety_policy": {
+    "not_prediction": true,
+    "not_identification": true,
+    "realism_policy": "Use ordinary human photorealism and preserve the inferred attractiveness band. Do not upgrade to celebrity, idol, or plastic-surgery beauty.",
+    "measurement_policy": "cm/mm values are generated prompt parameters derived from symbolic consensus, not measured or statistically proven spouse traits."
+  },
+  "engine_weights": {
+    "primary_total": 0.76,
+    "secondary_total": 0.24,
+    "primary": {
+      "bazi": 0.22,
+      "ziwei": 0.2,
+      "western_astrology": 0.2,
+      "vedic_astrology_placeholder": 0.14
+    },
+    "secondary": {
+      "human_design_placeholder": 0.08,
+      "nine_star_ki_placeholder": 0.06,
+      "nameology_placeholder": 0.06,
+      "numerology_placeholder": 0.04
+    },
+    "shared_origin_penalty": {
+      "east_asian_overlap": 0.08,
+      "nameology_without_hanja": 0.05,
+      "unknown_birth_time": 0.18
+    }
+  },
+  "numeric_ranges": {
+    "height_cm": {
+      "feminine": [154, 174],
+      "masculine": [166, 188],
+      "androgynous": [158, 182]
+    },
+    "face_length_mm": [182, 222],
+    "face_width_mm": [128, 158],
+    "face_length_width_ratio": [1.22, 1.55],
+    "eye_width_mm": [25, 36],
+    "eye_height_mm": [8, 13],
+    "eye_outer_corner_degrees": [-4, 8],
+    "nose_length_mm": [44, 62],
+    "alar_width_mm": [30, 42],
+    "mouth_width_mm": [38, 56],
+    "upper_lip_mm": [4, 8],
+    "lower_lip_mm": [6, 11],
+    "shoulder_width_cm": {
+      "feminine": [35, 43],
+      "masculine": [41, 52],
+      "androgynous": [37, 47]
+    },
+    "waist_width_cm": {
+      "feminine": [25, 34],
+      "masculine": [31, 42],
+      "androgynous": [27, 38]
+    },
+    "hip_width_cm": {
+      "feminine": [33, 44],
+      "masculine": [34, 44],
+      "androgynous": [33, 44]
+    }
+  },
+  "element_visual_traits": {
+    "wood": {
+      "ko": "목",
+      "body": ["longer limb impression", "upright posture", "fresh line"],
+      "face": ["longer oval", "clear vertical flow", "youthful freshness"],
+      "style": ["green accent", "natural fabric", "light movement"],
+      "parameter_bias": {
+        "height_cm": 2,
+        "face_length_width_ratio": 0.04,
+        "limb_length_score": 0.12,
+        "freshness_score": 0.14
+      }
+    },
+    "fire": {
+      "ko": "화",
+      "body": ["visible warmth", "expressive presence", "lively posture"],
+      "face": ["brighter eyes", "warmer blood color", "slightly wider smile"],
+      "style": ["coral", "warm gold", "soft glow"],
+      "parameter_bias": {
+        "mouth_width_mm": 2,
+        "lip_fullness_score": 0.1,
+        "skin_warmth_score": 0.18,
+        "social_visibility_score": 0.16
+      }
+    },
+    "earth": {
+      "ko": "토",
+      "body": ["stable body line", "balanced proportions", "settled weight"],
+      "face": ["stable lower face", "gentle cheek volume", "reliable impression"],
+      "style": ["clay", "beige-gray", "structured simple clothing"],
+      "parameter_bias": {
+        "jaw_width_mm": 3,
+        "cheek_volume_score": 0.14,
+        "stability_score": 0.2,
+        "body_density_score": 0.12
+      }
+    },
+    "metal": {
+      "ko": "금",
+      "body": ["defined bone structure", "clean silhouette", "controlled styling"],
+      "face": ["clear jawline", "neat nose bridge", "defined eye line"],
+      "style": ["silver", "ivory", "charcoal", "minimal jewelry"],
+      "parameter_bias": {
+        "jaw_definition_score": 0.18,
+        "nose_bridge_score": 0.16,
+        "eye_definition_score": 0.16,
+        "face_width_mm": -2
+      }
+    },
+    "water": {
+      "ko": "수",
+      "body": ["soft flow", "quiet presence", "subtle curves"],
+      "face": ["calm gaze", "soft shadows", "cool moisture"],
+      "style": ["deep navy", "black", "soft reflective texture"],
+      "parameter_bias": {
+        "eye_softness_score": 0.16,
+        "skin_luminosity_score": 0.12,
+        "hair_flow_score": 0.14,
+        "softness_score": 0.16
+      }
+    }
+  },
+  "western_relationship_traits": {
+    "Venus": {
+      "Taurus": ["soft facial volume", "sensual but grounded styling", "natural texture"],
+      "Libra": ["symmetry", "balanced features", "polished social style"],
+      "Leo": ["glow", "hair volume", "visible warmth"],
+      "Scorpio": ["deep gaze", "magnetic eye line", "strong contrast"],
+      "Virgo": ["clean grooming", "precise silhouette", "subtle elegance"],
+      "Capricorn": ["mature styling", "defined bone line", "restrained expression"]
+    },
+    "Mars": {
+      "Virgo": ["neat jaw and nose line", "lean body tone", "controlled posture"],
+      "Scorpio": ["intense gaze", "stronger eye contrast", "contained power"],
+      "Aries": ["athletic posture", "direct gaze", "active stance"],
+      "Capricorn": ["structured body line", "mature physical presence"]
+    },
+    "Descendant": {
+      "Cancer": ["protective warmth", "softer eyes", "family-oriented styling"],
+      "Libra": ["balanced face", "refined aesthetics", "pleasant smile"],
+      "Capricorn": ["mature impression", "defined lower face", "formal styling"],
+      "Virgo": ["neatness", "modest elegance", "precise grooming"],
+      "Taurus": ["stable beauty", "warm skin texture", "grounded body line"]
+    }
+  },
+  "ziwei_star_traits": {
+    "emperor": ["strong central presence", "upright posture", "clear facial authority"],
+    "moon": ["soft gaze", "cool skin luminosity", "gentle cheek volume"],
+    "wolf": ["magnetic gaze", "social visibility", "more sensual expression"],
+    "scholar": ["intellectual refinement", "clean brow line", "quiet elegance"],
+    "spark": ["warm expression", "brighter color accent", "lively first impression"],
+    "minister": ["balanced dignity", "polished social manner", "stable grooming"]
+  },
+  "field_confidence_rules": {
+    "high": "Three or more independent signal families agree and input time/place quality is good.",
+    "medium": "Two signal families agree or one primary signal is strong.",
+    "low": "Signal is mostly stylistic, contradicted, or sensitive to unknown birth time.",
+    "appearance_note": "Appearance confidence means prompt consistency confidence, not real-world prediction accuracy."
+  },
+  "negative_prompt": [
+    "celebrity lookalike",
+    "teenager or child",
+    "anime",
+    "doll face",
+    "AI beauty filter",
+    "plastic surgery look",
+    "overly glamorous influencer selfie",
+    "airbrushed skin",
+    "distorted eyes",
+    "asymmetrical pupils",
+    "unnatural teeth",
+    "warped jaw",
+    "unrealistic body proportions",
+    "heavy makeup unless explicitly requested",
+    "fantasy costume",
+    "national costume stereotype",
+    "text or watermark"
+  ]
+}

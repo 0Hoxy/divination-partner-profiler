@@ -10,9 +10,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $resolvedResultDir = (Resolve-Path -LiteralPath $ResultDir).Path
-$htmlPath = Join-Path $resolvedResultDir $HtmlFile
-$pdfPath = Join-Path $resolvedResultDir $PdfFile
-$tempPdfPath = Join-Path $resolvedResultDir ("{0}.tmp-{1}.pdf" -f ([IO.Path]::GetFileNameWithoutExtension($PdfFile)), ([Guid]::NewGuid().ToString("N").Substring(0, 8)))
+$reportsDir = Join-Path $resolvedResultDir "reports"
+$htmlPath = Join-Path $reportsDir $HtmlFile
+if (-not (Test-Path -LiteralPath $htmlPath)) {
+  $htmlPath = Join-Path $resolvedResultDir $HtmlFile
+}
+
+New-Item -ItemType Directory -Force -Path $reportsDir | Out-Null
+$pdfPath = Join-Path $reportsDir $PdfFile
+$tempPdfPath = Join-Path $reportsDir ("{0}.tmp-{1}.pdf" -f ([IO.Path]::GetFileNameWithoutExtension($PdfFile)), ([Guid]::NewGuid().ToString("N").Substring(0, 8)))
 
 if (-not (Test-Path -LiteralPath $htmlPath)) {
   throw "HTML file not found: $htmlPath"
@@ -23,7 +29,14 @@ if ([string]::IsNullOrWhiteSpace($BrowserPath)) {
     "${env:ProgramFiles}\Google\Chrome\Application\chrome.exe",
     "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
     "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-    "${env:ProgramFiles}\Microsoft\Edge\Application\msedge.exe"
+    "${env:ProgramFiles}\Microsoft\Edge\Application\msedge.exe",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/chromium",
+    "/snap/bin/chromium"
   )
   foreach ($candidate in $candidates) {
     if ($candidate -and (Test-Path -LiteralPath $candidate)) {

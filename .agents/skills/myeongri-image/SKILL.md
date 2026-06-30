@@ -31,18 +31,30 @@ This writes photorealistic generation prompts:
 
 ```text
 result/<name>.<yyyymmdd>.<hhmm>/
-  natal-chart.json
-  partner-profile.json
-  report.md
-  spouse/profile.json
-  spouse/image-prompt.md
-  spouse/photo-prompt.md
-  recent-connection/profile.json
-  recent-connection/image-prompt.md
-  recent-connection/photo-prompt.md
-  partner-reading.md
-  partner-reading.html
-  partner-reading.pdf
+  summary.md
+  json/
+    input.json
+    natal-chart.json
+    partner-profile.json
+    visual-identity-contract.json
+    spouse-profile-expanded.json
+    recent-connection-profile-expanded.json
+    reading-source-summary.json
+    korean-reading.json            # optional LLM-authored Korean prose
+    manifest.json
+  prompts/
+    reading-korean-llm-prompt.md
+    spouse-photo-prompt.md
+    spouse-photo-candidates/
+    recent-connection-photo-prompt.md
+    recent-connection-photo-candidates/
+  images/
+    spouse/image.png
+    recent-connection/image.png
+  reports/
+    partner-reading.md
+    partner-reading.html
+    partner-reading.pdf
 ```
 
 The calculation layer uses:
@@ -50,7 +62,7 @@ The calculation layer uses:
 - `lunar-javascript` for saju/manse and da yun.
 - `iztro` for zi wei dou shu spouse-palace indicators.
 - `astronomy-engine` for western astrology support indicators.
-- `Render-PartnerPortrait.ps1` only for optional vector previews; do not use it as the final image.
+- `json/visual-identity-contract.json` as the authoritative shape-lock contract for image prompts.
 
 Do not beautify by default. Prioritize chart-derived partner plausibility, natural asymmetry, ordinary human realism, and the inferred attractiveness band.
 
@@ -62,12 +74,17 @@ Partner/person profiles should include:
 
 Do not represent realism as a statistical score. The measurable appearance score is `attractiveness_score`; realism is a fixed output policy used to keep the face photorealistic and prevent AI beauty-filter drift.
 
-After final photorealistic images are copied into `spouse/image.png` and `recent-connection/image.png`, generate the reading document:
+For partner/person images, do not create or rely on the deprecated `spouse-image-prompt.md`, `recent-connection-image-prompt.md`, `json/render-list.json`, or vector-preview output. Use only `*-photo-prompt.md` and `*-photo-candidates/*.md`.
 
-```powershell
-node .\tools\Build-PartnerReading.mjs --result-dir ".\result\NAME.DATE.TIME"
-powershell -ExecutionPolicy Bypass -File .\tools\Export-PartnerReadingPdf.ps1 -ResultDir ".\result\NAME.DATE.TIME"
+After final photorealistic images are generated externally, finalize the result folder:
+
+```bash
+node tools/Finalize-PartnerResult.mjs --result-dir "result/NAME.DATE.TIME" --spouse-image "/path/to/spouse.png" --recent-image "/path/to/recent-connection.png"
 ```
+
+This copies the images into `images/`, rebuilds `reports/partner-reading.md` and `reports/partner-reading.html`, and exports `reports/partner-reading.pdf`.
+
+For a fully natural Korean reading, run `tools/Build-PartnerReading.mjs` once, use `prompts/reading-korean-llm-prompt.md` to obtain JSON-only Korean prose from the selected LLM, save it as `json/korean-reading.json`, then run `tools/Finalize-PartnerResult.mjs` again. The report builder should use that JSON for the main user-facing interpretation and keep raw engine values in the appendix.
 
 ## Result Folder Contract
 

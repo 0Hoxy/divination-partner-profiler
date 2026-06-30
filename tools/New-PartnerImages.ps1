@@ -2,6 +2,7 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$Name,
   [string]$Gender = "male",
+  [string]$HanjaName = "",
   [Parameter(Mandatory = $true)]
   [string]$BirthDate,
   [Parameter(Mandatory = $true)]
@@ -10,8 +11,7 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$BirthPlace,
   [string]$AsOfDate = "2026-06-28",
-  [string]$ResultRoot = "result",
-  [switch]$RenderVectorPreview
+  [string]$ResultRoot = "result"
 )
 
 Set-StrictMode -Version Latest
@@ -69,6 +69,7 @@ New-Item -ItemType Directory -Force -Path $runWorkDir | Out-Null
 $builderInput = [ordered]@{
   name = $Name
   gender = $Gender
+  hanja_name = $HanjaName
   birth_date = $BirthDate
   birth_time = $BirthTime
   calendar = $Calendar
@@ -84,34 +85,36 @@ try {
   node .\tools\Build-PartnerProfiles.mjs `
     --input-json $builderInputPath
 
-  if ($RenderVectorPreview) {
-    $renderListPath = Join-Path $outputDir "render-list.json"
-    $renderList = Get-Content -LiteralPath $renderListPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    foreach ($item in $renderList) {
-      powershell -ExecutionPolicy Bypass -File .\tools\Render-PartnerPortrait.ps1 `
-        -InputJson $item.profile_json `
-        -OutputDir $item.output_dir `
-        -FileName "vector-preview.png"
-    }
-  }
-
   $summaryPath = Join-Path $outputDir "summary.md"
-  $spousePrompt = Join-Path (Join-Path $outputDir "spouse") "photo-prompt.md"
-  $recentPrompt = Join-Path (Join-Path $outputDir "recent-connection") "photo-prompt.md"
-  @"
-# Generated Partner Photo Prompts
+  $jsonDir = Join-Path $outputDir "json"
+  $promptsDir = Join-Path $outputDir "prompts"
+  $imagesDir = Join-Path $outputDir "images"
+  $reportsDir = Join-Path $outputDir "reports"
+  $spousePrompt = Join-Path $promptsDir "spouse-photo-prompt.md"
+  $recentPrompt = Join-Path $promptsDir "recent-connection-photo-prompt.md"
+  $spouseCandidates = Join-Path $promptsDir "spouse-photo-candidates"
+  $recentCandidates = Join-Path $promptsDir "recent-connection-photo-candidates"
+@"
+# Generated Shape-Locked Partner Photo Prompts
 
 - Folder: $outputDir
+- JSON folder: $jsonDir
+- Prompt folder: $promptsDir
+- Image folder: $imagesDir
+- Report folder: $reportsDir
+- Visual identity contract: $(Join-Path $jsonDir "visual-identity-contract.json")
 - Spouse photo prompt: $spousePrompt
 - Recent connection photo prompt: $recentPrompt
-- Natal chart: $(Join-Path $outputDir "natal-chart.json")
-- Partner profile: $(Join-Path $outputDir "partner-profile.json")
-- Report: $(Join-Path $outputDir "report.md")
+- Spouse candidate prompts: $spouseCandidates
+- Recent connection candidate prompts: $recentCandidates
+- Natal chart: $(Join-Path $jsonDir "natal-chart.json")
+- Partner profile: $(Join-Path $jsonDir "partner-profile.json")
+- Spouse profile: $(Join-Path $jsonDir "spouse-profile-expanded.json")
+- Recent connection profile: $(Join-Path $jsonDir "recent-connection-profile-expanded.json")
 
-Use the photo prompts with the image generation tool. The old System.Drawing portrait renderer is only a vector preview and is disabled by default.
-After final images are copied to spouse/image.png and recent-connection/image.png, run:
-node .\tools\Build-PartnerReading.mjs --result-dir "$outputDir"
-powershell -ExecutionPolicy Bypass -File .\tools\Export-PartnerReadingPdf.ps1 -ResultDir "$outputDir"
+Use only the photo prompts or candidate prompts for partner/person image generation. The old vector preview pipeline is not part of the partner/person workflow.
+After final images are generated, finalize the result folder with:
+node .\tools\Finalize-PartnerResult.mjs --result-dir "$outputDir" --spouse-image "<path-to-spouse-image>" --recent-image "<path-to-recent-connection-image>"
 "@.Trim() | Set-Content -LiteralPath $summaryPath -Encoding UTF8
 
   Get-Item -LiteralPath $spousePrompt, $recentPrompt | Select-Object FullName, Length

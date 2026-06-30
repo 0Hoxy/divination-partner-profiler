@@ -1,0 +1,40 @@
+{
+  "schema_version": "2026-06-29",
+  "run_folder": "result/<name>.<yyyymmdd>.<hhmm>/",
+  "folders": {
+    "json": "All machine-readable input, engine result, profile, and manifest JSON files.",
+    "prompts": "Shape-locked photorealistic image prompt markdown/text files.",
+    "images": "Final photorealistic image files.",
+    "reports": "Final markdown, HTML, and PDF reading documents."
+  },
+  "primary_outputs": [
+    "json/input.json",
+    "json/natal-chart.json",
+    "json/partner-profile.json",
+    "json/visual-identity-contract.json",
+    "json/spouse-profile-expanded.json",
+    "json/recent-connection-profile-expanded.json",
+    "json/reading-source-summary.json",
+    "prompts/spouse-photo-prompt.md",
+    "prompts/spouse-photo-candidates/*.md",
+    "prompts/recent-connection-photo-prompt.md",
+    "prompts/recent-connection-photo-candidates/*.md",
+    "prompts/reading-korean-llm-prompt.md",
+    "images/spouse/image.png",
+    "images/recent-connection/image.png",
+    "reports/partner-reading.md",
+    "reports/partner-reading.html",
+    "reports/partner-reading.pdf"
+  ],
+  "finalization_command": "node tools/Finalize-PartnerResult.mjs --result-dir <result-folder> --spouse-image <image> --recent-image <image>",
+  "compatibility": {
+    "legacy_paths_may_be_created": false,
+    "deprecated_outputs_removed": [
+      "json/render-list.json",
+      "prompts/spouse-image-prompt.md",
+      "prompts/recent-connection-image-prompt.md",
+      "reports/report.md"
+    ],
+    "reason": "Partner/person image generation now uses shape-locked photo prompts and candidate prompt directories only."
+  }
+}

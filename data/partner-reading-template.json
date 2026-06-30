@@ -1,0 +1,94 @@
+{
+  "schema_version": "2026-06-29",
+  "purpose": "Korean face-to-face style partner reading report template. This is used to keep LLM and deterministic report output aligned.",
+  "tone": {
+    "name": "대면 상담형 풀이",
+    "rules": [
+      "모든 사용자-facing 문장은 한국어로 작성한다.",
+      "확정 예언처럼 말하지 않고, '이렇게 읽힙니다', '이 쪽에 가깝습니다', '보류합니다'처럼 상담 어투를 사용한다.",
+      "계산값과 상징 해석을 구분한다.",
+      "외모 cm/mm 수치는 실제 예측값이 아니라 이미지 생성용 파라미터로 설명한다.",
+      "사용자에게 불안을 주는 단정적 표현을 피한다.",
+      "방문 상담에서 풀이를 듣는 느낌으로, 결과의 의미와 한계를 같이 설명한다."
+    ],
+    "openers": [
+      "먼저 전체 흐름부터 짚어보겠습니다.",
+      "이 결과는 한 가지 항목만 보고 단정하지 않고, 여러 엔진에서 반복되는 방향을 묶어서 읽습니다.",
+      "강하게 반복되는 상징은 살리고, 근거가 약한 부분은 보류로 남깁니다."
+    ],
+    "caution": "이 리포트는 상징 기반 해석과 이미지 생성용 프로필입니다. 실제 인물의 신상, 외모, 재력, 직업, 미래 사건을 확정하지 않습니다."
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "요약",
+      "intent": "처음 1분 안에 전체 인연상, 입력 신뢰도, 합의도를 파악하게 한다."
+    },
+    {
+      "id": "profile",
+      "title": "인연의 기본 프로필",
+      "intent": "나이대, 문화권, 첫인상, 관계 속도, 장기성의 큰 윤곽을 보여준다."
+    },
+    {
+      "id": "appearance",
+      "title": "외모와 신체 이미지",
+      "intent": "이미지 생성에 쓰인 얼굴/신체 파라미터와 자연어 묘사를 함께 보여준다."
+    },
+    {
+      "id": "personality",
+      "title": "성격과 관계 패턴",
+      "intent": "감정 표현, 애정 표현, 대화 방식, 갈등 반응, 신뢰 형성 방식을 풀이한다."
+    },
+    {
+      "id": "career_money",
+      "title": "재력/직업/생활 배경",
+      "intent": "실제 재산 예측이 아니라 생활감, 커리어 분위기, 경제 태도 이미지를 설명한다."
+    },
+    {
+      "id": "timing",
+      "title": "인연 시기",
+      "intent": "사건 확정일이 아니라 관계 상징이 활성화되는 구간을 설명한다."
+    },
+    {
+      "id": "meeting_path",
+      "title": "만남 경로",
+      "intent": "소개, 업무, 커뮤니티, 이동성 등 인연이 들어오기 쉬운 환경을 정리한다."
+    },
+    {
+      "id": "compatibility",
+      "title": "궁합 확장 항목",
+      "intent": "상대 입력 없이는 점수화하지 않고, 확장 가능한 항목을 안내한다."
+    },
+    {
+      "id": "engine_basis",
+      "title": "엔진별 근거",
+      "intent": "어떤 엔진에서 어떤 값이 나왔고 리포트에 어떻게 쓰였는지 추적 가능하게 한다."
+    },
+    {
+      "id": "image_basis",
+      "title": "이미지 생성 근거",
+      "intent": "최종 이미지가 어떤 수치, 색상, 분위기, 금지 조건을 바탕으로 생성되는지 보여준다."
+    },
+    {
+      "id": "limits",
+      "title": "해석 한계",
+      "intent": "상징 해석과 실제 예측의 경계를 명확히 한다."
+    }
+  ],
+  "dashboard_metrics": [
+    { "key": "attractiveness_score", "ko": "외모 밴드", "max": 100 },
+    { "key": "social_magnetism", "ko": "사회적 매력", "max": 100 },
+    { "key": "relationship_stability", "ko": "관계 안정성", "max": 100 },
+    { "key": "warmth", "ko": "따뜻함", "max": 100 },
+    { "key": "sharpness", "ko": "선명함", "max": 100 },
+    { "key": "softness", "ko": "부드러움", "max": 100 }
+  ],
+  "visualization": {
+    "kpi_cards": ["추론 나이대", "문화권", "외모 밴드", "관계 안정성"],
+    "radar_chart": {
+      "title": "관계/인상 지표",
+      "metrics": ["사회적 매력", "관계 안정성", "따뜻함", "선명함", "부드러움", "외모 밴드"]
+    },
+    "comparison_table": true
+  }
+}
